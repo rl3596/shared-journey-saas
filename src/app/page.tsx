@@ -13,7 +13,9 @@ const DESCRIPTION =
   "A private Space for couples, families and close friends: a timeline of milestones, a map of everywhere you’ve been, a schedule across time zones, and notes that arrive live.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.letsremember.app"),
+  // Vercel serves the bare domain and redirects www to it, so the canonical
+  // and Open Graph URLs must use the bare domain too.
+  metadataBase: new URL("https://letsremember.app"),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },
