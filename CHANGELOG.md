@@ -7,6 +7,14 @@ Dates are when the change landed on `main`. Changes that touch the database
 ship with a matching SQL file under `supabase/` that is run in the Supabase
 SQL editor before/with the deploy.
 
+## [Unreleased]
+
+### Fixed
+
+- The landing page's canonical and link-preview (Open Graph) URLs now use
+  `letsremember.app`, the address the site is actually served from (Vercel
+  redirects `www` to it), instead of `www.letsremember.app`.
+
 ## [0.8.0] — 2026-12-07 — Landing page
 
 ### Added
