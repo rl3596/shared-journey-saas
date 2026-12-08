@@ -22,7 +22,7 @@ export type NavRoute = {
 // Add a new tab by appending a route object here — the navigation renders from
 // this array and groups by `section`.
 export const navRoutes: NavRoute[] = [
-  { path: "/", label: "Home", icon: Home, section: "main" },
+  { path: "/home", label: "Home", icon: Home, section: "main" },
   { path: "/love-journey", label: "Journey", icon: Heart, section: "main" },
   { path: "/gallery", label: "Gallery", icon: Images, section: "main" },
   { path: "/schedule", label: "Schedule", icon: Calendar, section: "main" },

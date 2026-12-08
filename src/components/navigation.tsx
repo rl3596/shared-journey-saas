@@ -91,7 +91,7 @@ export default function Navigation({
   const [open, setOpen] = useState(false);
 
   const isActive = (path: string) =>
-    path === "/" ? pathname === "/" : pathname.startsWith(path);
+    pathname === path || pathname.startsWith(`${path}/`);
 
   return (
     <>

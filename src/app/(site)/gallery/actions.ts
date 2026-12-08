@@ -33,7 +33,7 @@ export async function setAlbumCover(
   // Refresh the gallery list (cards) and home page (recent memory) so the
   // new cover propagates without a manual reload.
   revalidatePath("/gallery");
-  revalidatePath("/");
+  revalidatePath("/home");
   return { ok: true };
 }
 
@@ -60,6 +60,6 @@ export async function togglePinAlbum(
   }
 
   revalidatePath("/gallery");
-  revalidatePath("/");
+  revalidatePath("/home");
   return { ok: true };
 }

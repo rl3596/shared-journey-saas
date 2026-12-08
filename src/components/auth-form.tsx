@@ -33,7 +33,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           setError(error.message);
         } else if (data.session) {
           // Email confirmation disabled → signed in immediately.
-          router.replace("/");
+          router.replace("/home");
           router.refresh();
           return;
         } else {
@@ -50,7 +50,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         if (error) {
           setError(error.message);
         } else {
-          router.replace("/");
+          router.replace("/home");
           router.refresh();
           return;
         }

@@ -45,7 +45,7 @@ const GLOW_NONE = "0 0 0px 0px rgba(244,63,94,0)";
 /** Notes live only on space-scoped routes, not on global multi-tenant pages. */
 function isSpaceRoute(p: string): boolean {
   return (
-    p === "/" ||
+    p === "/home" ||
     p.startsWith("/love-journey") ||
     p.startsWith("/gallery") ||
     p.startsWith("/schedule")

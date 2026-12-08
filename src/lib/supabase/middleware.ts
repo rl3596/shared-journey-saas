@@ -61,10 +61,13 @@ export async function updateSession(
     return NextResponse.redirect(redirectUrl);
   }
 
-  // Logged-in users shouldn't sit on the auth screens.
-  if (user && (pathname === "/login" || pathname === "/register")) {
+  // Signed-in users skip the auth screens and "/" and go straight to Home.
+  if (
+    user &&
+    (pathname === "/" || pathname === "/login" || pathname === "/register")
+  ) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/";
+    redirectUrl.pathname = "/home";
     return NextResponse.redirect(redirectUrl);
   }
 
