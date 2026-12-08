@@ -7,9 +7,31 @@ Dates are when the change landed on `main`. Changes that touch the database
 ship with a matching SQL file under `supabase/` that is run in the Supabase
 SQL editor before/with the deploy.
 
-## [Unreleased]
+## [0.8.0] — 2026-12-07 — Landing page
 
-_Nothing yet._
+### Added
+
+- **Public landing page** at www.letsremember.app (`/`): the live "together
+  since" counter, interactive previews of Spaces, Schedule, Space Notes,
+  Journey and the Gallery map, a "Private by design" section, and an
+  "Interested? Try it out today!" sign-up call to action.
+- **Log in / Sign up** in the landing header. The sign-up box carries the
+  visitor's email over to `/register`, pre-filled.
+- `LANDING_PAGE_ENABLED` feature flag (on by default). Set it to `false` in
+  Vercel and redeploy to turn the landing page off.
+
+### Changed
+
+- The signed-in Home moved from `/` to **`/home`**. Signed-in visitors to `/`,
+  `/login` or `/register` are sent straight to `/home`, so old bookmarks keep
+  working.
+
+### Fixed
+
+- The local dev server returned a 500 on every page: Google Fonts began
+  answering the Playfair Display request with URLs that Turbopack's font
+  loader can't parse. Playfair is now loaded as a variable font, which gets
+  normal URLs; the serif headings look the same.
 
 ## [0.7.1] — 2026-06-30 — Documentation
 

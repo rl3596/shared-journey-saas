@@ -15,10 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 // Romantic editorial serif used on the Home cover screen.
+// Loaded as a variable font (no fixed `weight` list): Google answers the
+// fixed-weights + italic request with `/l/font?kit=…&…` URLs, which
+// Turbopack's font loader can't parse ("queries have exactly one entry").
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 

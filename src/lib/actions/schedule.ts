@@ -30,7 +30,7 @@ export async function createEvent(input: {
       participantIds: input.participantIds,
     });
     revalidatePath("/schedule");
-    revalidatePath("/");
+    revalidatePath("/home");
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Failed." };
@@ -51,7 +51,7 @@ export async function updateEvent(
   try {
     await updateScheduleEvent(id, fields);
     revalidatePath("/schedule");
-    revalidatePath("/");
+    revalidatePath("/home");
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Failed." };
@@ -62,7 +62,7 @@ export async function deleteEvent(id: string): Promise<Result> {
   try {
     await deleteScheduleEvent(id);
     revalidatePath("/schedule");
-    revalidatePath("/");
+    revalidatePath("/home");
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Failed." };

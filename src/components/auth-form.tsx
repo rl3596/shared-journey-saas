@@ -9,11 +9,18 @@ import { createClient } from "@/lib/supabase/client";
 const inputClass =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-rose-500 dark:focus:ring-rose-900/50";
 
-export default function AuthForm({ mode }: { mode: "login" | "register" }) {
+export default function AuthForm({
+  mode,
+  initialEmail = "",
+}: {
+  mode: "login" | "register";
+  /** Pre-fills the email field, e.g. from the landing page's sign-up box. */
+  initialEmail?: string;
+}) {
   const router = useRouter();
   const isRegister = mode === "register";
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -33,7 +40,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           setError(error.message);
         } else if (data.session) {
           // Email confirmation disabled → signed in immediately.
-          router.replace("/");
+          router.replace("/home");
           router.refresh();
           return;
         } else {
@@ -50,7 +57,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         if (error) {
           setError(error.message);
         } else {
-          router.replace("/");
+          router.replace("/home");
           router.refresh();
           return;
         }

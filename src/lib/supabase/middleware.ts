@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { isLandingPageEnabled } from "@/lib/flags";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -9,6 +10,8 @@ const PUBLIC_PATHS = new Set<string>(["/login", "/register"]);
 
 function isPublic(pathname: string): boolean {
   if (PUBLIC_PATHS.has(pathname)) return true;
+  // The public landing page: exact "/" only, so every app route stays gated.
+  if (pathname === "/" && isLandingPageEnabled()) return true;
   // Supabase auth callback / confirm endpoints, if added later.
   if (pathname.startsWith("/auth/")) return true;
   return false;
@@ -61,10 +64,13 @@ export async function updateSession(
     return NextResponse.redirect(redirectUrl);
   }
 
-  // Logged-in users shouldn't sit on the auth screens.
-  if (user && (pathname === "/login" || pathname === "/register")) {
+  // Signed-in users skip the auth screens and "/" and go straight to Home.
+  if (
+    user &&
+    (pathname === "/" || pathname === "/login" || pathname === "/register")
+  ) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/";
+    redirectUrl.pathname = "/home";
     return NextResponse.redirect(redirectUrl);
   }
 
