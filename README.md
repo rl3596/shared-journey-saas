@@ -13,7 +13,8 @@ into a multi-tenant SaaS around the **Space** concept.
 
 | Feature | Route | What it does |
 | --- | --- | --- |
-| **Home** | `/` | A live "together since" counter (calendar months/years) + "Next Up" event + a daily photo slideshow. |
+| **Landing page** | `/` | Public page for visitors: interactive feature previews, Log in / Sign up. Signed-in users skip it and go to `/home`. |
+| **Home** | `/home` | A live "together since" counter (calendar months/years) + "Next Up" event + a daily photo slideshow. |
 | **Our Journey** | `/love-journey` | A milestone timeline; each member adds their own comment per milestone. |
 | **Gallery** | `/gallery` | Photo albums with a grid and a map ("footprints") view. |
 | **Schedule** | `/schedule` | Personal & joint events with time zones, a list view, and a month calendar. |
@@ -99,6 +100,7 @@ Copy `.env.example` → `.env.local` for local dev, and set the same in Vercel:
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Anon key (safe; gated by RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **secret** | Bypasses RLS; server-only privileged tasks. Never prefix with `NEXT_PUBLIC`. |
+| `LANDING_PAGE_ENABLED` | optional | Feature flag. Unset = landing page on; `false` = off (`/` goes to `/login`). |
 
 `.env.local` is gitignored and must never be committed.
 
@@ -154,9 +156,10 @@ their `auth.uid()` is a member of that row's space. Full DDL lives in
 src/
   app/
     layout.tsx              # root layout: fonts, ThemeProvider, <Toaster>
+    page.tsx                # public landing page (components/landing/*)
     (site)/                 # authenticated app (sidebar shell)
       layout.tsx            # sidebar nav, backdrop, realtime providers
-      page.tsx              # Home
+      home/page.tsx         # Home (signed-in)
       love-journey/page.tsx # Our Journey
       gallery/…             # Gallery (+ /footprints map)
       schedule/page.tsx     # Schedule
@@ -166,6 +169,7 @@ src/
     login/ · register/      # auth screens (no sidebar)
     api/…                   # a few REST routes (albums, timeline)
   components/               # all UI ("use client" for interactive pieces)
+    landing/                # landing-page sections + sample feature demos
   config/navigation.ts      # sidebar tabs (add a route here)
   lib/
     actions/                # Server Actions (mutations)
